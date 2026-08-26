@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { submitTradeApplication, type ApplicationData } from './actions'
 import { createClient } from '@/lib/supabase/client'
 
+import { COUNTRIES, ZONES } from '@/lib/constants'
+
 const BUSINESS_TYPES = ['Sole Proprietorship', 'Partnership', 'LLP', 'Private Limited', 'Public Limited', 'Other']
 const BUYER_TYPES = ['Retailer', 'Wholesaler', 'Distributor', 'Jewellery Chain', 'Online Brand', 'Designer', 'Export Buyer']
 const CATEGORIES = ['Rings', 'Earrings', 'Pendants', 'Necklaces', 'Bracelets', 'Bangles', 'Mangalsutras', 'Men\'s Jewellery']
@@ -29,6 +31,8 @@ const INITIAL_DATA: FormDataState = {
   address: '',
   city: '',
   state: '',
+  country: 'India',
+  zone: '',
   ownerName: '',
   mobile: '',
   whatsapp: '',
@@ -57,6 +61,14 @@ export default function TradeApplicationForm() {
     if (currentStep === 1) {
       if (!formData.legalBusinessName.trim()) {
         newErrors.legalBusinessName = 'Legal business name is required'
+        isValid = false
+      }
+      if (!formData.country.trim()) {
+        newErrors.country = 'Country is required'
+        isValid = false
+      }
+      if (!formData.zone.trim()) {
+        newErrors.zone = 'Zone is required'
         isValid = false
       }
     } else if (currentStep === 2) {
@@ -361,6 +373,39 @@ export default function TradeApplicationForm() {
               {renderInput('City', 'city')}
               {renderInput('State', 'state')}
             </div>
+            <div className="grid sm:grid-cols-2 gap-x-6 mt-5">
+              <div className="mb-5">
+                <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-2">
+                  Country <span className="text-ira-gold">*</span>
+                </label>
+                <select
+                  name="country"
+                  value={formData.country}
+                  onChange={handleChange}
+                  className={`w-full bg-ira-ivory/50 border ${errors.country ? 'border-red-400' : 'border-ira-border'} px-4 py-3 text-[14px] text-ira-teal focus:outline-none focus:border-ira-teal transition-colors`}
+                >
+                  <option value="">Select Country...</option>
+                  {COUNTRIES.map(country => <option key={country} value={country}>{country}</option>)}
+                </select>
+                {errors.country && <p className="text-red-500 text-xs mt-1">{errors.country}</p>}
+              </div>
+
+              <div className="mb-5">
+                <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-2">
+                  Zone <span className="text-ira-gold">*</span>
+                </label>
+                <select
+                  name="zone"
+                  value={formData.zone}
+                  onChange={handleChange}
+                  className={`w-full bg-ira-ivory/50 border ${errors.zone ? 'border-red-400' : 'border-ira-border'} px-4 py-3 text-[14px] text-ira-teal focus:outline-none focus:border-ira-teal transition-colors`}
+                >
+                  <option value="">Select Zone...</option>
+                  {ZONES.map(zone => <option key={zone} value={zone}>{zone}</option>)}
+                </select>
+                {errors.zone && <p className="text-red-500 text-xs mt-1">{errors.zone}</p>}
+              </div>
+            </div>
           </div>
         )}
 
@@ -454,7 +499,7 @@ export default function TradeApplicationForm() {
                   <p><strong className="text-ira-teal font-medium">Legal Name:</strong> {formData.legalBusinessName}</p>
                   <p><strong className="text-ira-teal font-medium">Trading Name:</strong> {formData.tradingName || '-'}</p>
                   <p><strong className="text-ira-teal font-medium">Type:</strong> {formData.businessType || '-'}</p>
-                  <p><strong className="text-ira-teal font-medium">Location:</strong> {formData.city}, {formData.state}</p>
+                  <p><strong className="text-ira-teal font-medium">Location:</strong> {formData.city}, {formData.state}, {formData.country} (Zone: {formData.zone})</p>
                 </div>
               </div>
 

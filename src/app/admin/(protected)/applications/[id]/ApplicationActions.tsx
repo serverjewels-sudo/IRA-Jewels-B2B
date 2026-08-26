@@ -11,6 +11,8 @@ interface Props {
     email: string
     trading_name: string
     legal_business_name: string
+    country?: string
+    zone?: string
   }
 }
 
@@ -46,7 +48,9 @@ export default function ApplicationActions({ application }: Props) {
       email: application.email,
       tradingName: application.trading_name,
       legalBusinessName: application.legal_business_name,
-      priceTier
+      priceTier,
+      country: application.country,
+      zone: application.zone
     })
     
     setIsLoading(false)

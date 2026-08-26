@@ -14,13 +14,17 @@ export async function approveApplication({
   email,
   tradingName,
   legalBusinessName,
-  priceTier
+  priceTier,
+  country,
+  zone
 }: {
   applicationId: string
   email: string
   tradingName?: string
   legalBusinessName: string
   priceTier: string
+  country?: string
+  zone?: string
 }) {
   const supabaseAdmin = createAdminClient()
   const password = generateSecurePassword()
@@ -47,7 +51,9 @@ export async function approveApplication({
       application_id: applicationId,
       company_name: companyName,
       price_tier: priceTier,
-      is_active: true
+      is_active: true,
+      country: country || null,
+      zone: zone || null
     })
 
   if (buyerError) {

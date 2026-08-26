@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { createProduct, updateProduct, type ProductInsert } from './actions'
 
+import { COUNTRIES, ZONES } from '@/lib/constants'
+
 const CATEGORIES = [
   { label: 'Rings', value: 'rings' },
   { label: 'Earrings', value: 'earrings' },
@@ -39,6 +41,7 @@ type ProductFormProps = {
     tier3_price: number
     is_public: boolean
     is_active: boolean
+    regions?: { country: string, zone: string }[]
   } | null
 }
 
@@ -64,6 +67,11 @@ export default function ProductForm({ mode = 'add', initialData }: ProductFormPr
 
   const [isPublic, setIsPublic] = useState(initialData?.is_public ?? false)
   const [isActive, setIsActive] = useState(initialData?.is_active ?? false)
+
+  // Regions state
+  const [regions, setRegions] = useState<{country: string, zone: string}[]>(initialData?.regions || [])
+  const [selectedCountry, setSelectedCountry] = useState('India')
+  const [selectedZone, setSelectedZone] = useState('')
 
   // Images state
   const [existingImages, setExistingImages] = useState<string[]>(initialData?.images || [])
@@ -110,6 +118,22 @@ export default function ProductForm({ mode = 'add', initialData }: ProductFormPr
     setImagePreviews(newPreviews)
   }
 
+  const handleAddRegion = () => {
+    if (!selectedCountry || !selectedZone) return
+    // Prevent duplicates
+    if (regions.some(r => r.country === selectedCountry && r.zone === selectedZone)) {
+      return
+    }
+    setRegions([...regions, { country: selectedCountry, zone: selectedZone }])
+    setSelectedZone('') // reset zone for next selection
+  }
+
+  const handleRemoveRegion = (index: number) => {
+    const newRegions = [...regions]
+    newRegions.splice(index, 1)
+    setRegions(newRegions)
+  }
+
   // Submit Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -119,6 +143,12 @@ export default function ProductForm({ mode = 'add', initialData }: ProductFormPr
     // 1. Client-side validation
     if (!name || !sku || !slug || !category || !goldPurity || !tier1Price || !tier2Price || !tier3Price) {
       setError('Please fill in all required fields.')
+      setLoading(false)
+      return
+    }
+
+    if (regions.length === 0) {
+      setError('At least one region must be added.')
       setLoading(false)
       return
     }
@@ -167,7 +197,8 @@ export default function ProductForm({ mode = 'add', initialData }: ProductFormPr
         tier2_price: parseFloat(tier2Price),
         tier3_price: parseFloat(tier3Price),
         is_public: isPublic,
-        is_active: isActive
+        is_active: isActive,
+        regions: regions
       }
 
       // 4. Submit to server action
@@ -357,6 +388,74 @@ export default function ProductForm({ mode = 'add', initialData }: ProductFormPr
             />
           </div>
         </div>
+      </section>
+
+      {/* Regions Available Section */}
+      <section className="bg-white border border-ira-border shadow-sm p-8">
+        <h2 className="font-serif text-2xl text-ira-teal mb-6 pb-4 border-b border-ira-border/50">Regions Available</h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end mb-6">
+          <div>
+            <label className={labelClass}>Country</label>
+            <select 
+              value={selectedCountry}
+              onChange={(e) => setSelectedCountry(e.target.value)}
+              className={inputClass}
+            >
+              {COUNTRIES.map(c => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className={labelClass}>Zone</label>
+            <select 
+              value={selectedZone}
+              onChange={(e) => setSelectedZone(e.target.value)}
+              className={inputClass}
+            >
+              <option value="">Select Zone...</option>
+              {ZONES.map(z => (
+                <option key={z} value={z}>{z}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <button
+              type="button"
+              onClick={handleAddRegion}
+              className="w-full bg-ira-ivory border border-ira-border text-ira-teal hover:bg-ira-teal hover:text-white transition-colors px-4 py-3 text-[13px] uppercase tracking-wider font-medium"
+            >
+              Add Region
+            </button>
+          </div>
+        </div>
+
+        {/* Regions Chips */}
+        {regions.length > 0 ? (
+          <div className="flex flex-wrap gap-3">
+            {regions.map((region, idx) => (
+              <div 
+                key={`${region.country}-${region.zone}`} 
+                className="flex items-center gap-2 bg-ira-teal/10 text-ira-teal px-4 py-2 rounded-sm border border-ira-teal/20 text-sm font-medium"
+              >
+                <span>{region.country} - {region.zone}</span>
+                <button 
+                  type="button" 
+                  onClick={() => handleRemoveRegion(idx)}
+                  className="text-ira-teal/70 hover:text-red-500 transition-colors ml-1"
+                  aria-label="Remove region"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-sm text-ira-muted italic">
+            No regions added. At least one region is required.
+          </div>
+        )}
       </section>
 
       {/* Pricing Section */}

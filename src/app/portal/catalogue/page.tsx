@@ -13,10 +13,10 @@ export default async function CataloguePage() {
     redirect('/login')
   }
 
-  // Get buyer's tier
+  // Get buyer's tier and region
   const { data: buyer, error: buyerError } = await supabase
     .from('buyers')
-    .select('price_tier, is_active')
+    .select('price_tier, is_active, country, zone')
     .eq('id', user.id)
     .single()
 
@@ -24,15 +24,50 @@ export default async function CataloguePage() {
     redirect('/login')
   }
 
-  const { data: products, error: productsError } = await supabase
+  if (!buyer.country || !buyer.zone) {
+    return (
+      <div className="p-8 lg:p-12">
+        <div className="mb-12 border-b border-ira-border/50 pb-8">
+          <h1 className="font-serif text-4xl lg:text-5xl text-ira-teal mb-4">Full Catalogue</h1>
+          <p className="text-ira-muted text-sm max-w-2xl leading-relaxed">
+            Browse our complete range, including private listings and exclusive collections. 
+            Prices shown are specific to your approved B2B tier.
+          </p>
+        </div>
+        <div className="text-center py-24 bg-white border border-ira-border">
+          <svg className="w-12 h-12 text-ira-gold/50 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <h3 className="font-serif text-2xl text-ira-teal mb-2">Region Not Assigned</h3>
+          <p className="text-ira-muted text-sm">Your account does not have a region assigned. Please contact your account manager to view products available in your area.</p>
+        </div>
+      </div>
+    )
+  }
+
+  type CatalogueProduct = {
+    id: string
+    name: string
+    slug: string
+    sku: string
+    category: string
+    gold_purity: string
+    images: string[]
+    price: number
+  }
+
+  const { data: productsData, error: productsError } = await supabase
     .from('products_buyer_view')
     .select('id, name, slug, sku, category, gold_purity, images, price')
     .eq('is_active', true)
+    .contains('regions', JSON.stringify([{ country: buyer.country, zone: buyer.zone }]))
     .order('created_at', { ascending: false })
 
   if (productsError) {
     console.error('Failed to fetch catalogue:', productsError)
   }
+
+  const products: CatalogueProduct[] = productsData || []
 
   return (
     <div className="p-8 lg:p-12">

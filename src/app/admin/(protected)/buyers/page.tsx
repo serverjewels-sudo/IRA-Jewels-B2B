@@ -12,6 +12,8 @@ export default async function BuyersPage() {
       price_tier,
       is_active,
       created_at,
+      country,
+      zone,
       buyer_applications (
         owner_name,
         email,
@@ -51,6 +53,8 @@ export default async function BuyersPage() {
                 <tr>
                   <th className="px-6 py-4 font-semibold whitespace-nowrap">Buyer ID</th>
                   <th className="px-6 py-4 font-semibold whitespace-nowrap">Company Name</th>
+                  <th className="px-6 py-4 font-semibold whitespace-nowrap">Country</th>
+                  <th className="px-6 py-4 font-semibold whitespace-nowrap">Zone</th>
                   <th className="px-6 py-4 font-semibold whitespace-nowrap">Owner Name</th>
                   <th className="px-6 py-4 font-semibold whitespace-nowrap">Email</th>
                   <th className="px-6 py-4 font-semibold whitespace-nowrap">Mobile</th>
@@ -77,6 +81,8 @@ export default async function BuyersPage() {
                     <tr key={buyer.id} className="hover:bg-ira-ivory/30 transition-colors">
                       <td className="px-6 py-4 text-ira-teal font-medium whitespace-nowrap">{buyer.buyer_id || '-'}</td>
                       <td className="px-6 py-4 text-ira-teal font-medium whitespace-nowrap">{buyer.company_name}</td>
+                      <td className="px-6 py-4 text-ira-muted whitespace-nowrap">{buyer.country || '-'}</td>
+                      <td className="px-6 py-4 text-ira-muted whitespace-nowrap">{buyer.zone || '-'}</td>
                       <td className="px-6 py-4 text-ira-muted whitespace-nowrap">{appData?.owner_name || '-'}</td>
                       <td className="px-6 py-4 text-ira-muted whitespace-nowrap">{appData?.email || '-'}</td>
                       <td className="px-6 py-4 text-ira-muted whitespace-nowrap">{appData?.mobile || '-'}</td>

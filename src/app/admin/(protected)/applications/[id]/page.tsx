@@ -95,6 +95,14 @@ export default async function ApplicationReviewPage({ params }: { params: { id: 
                 <label className="block text-[10px] uppercase tracking-wider text-ira-muted mb-1">PAN Number</label>
                 <p className="text-ira-teal text-sm font-mono">{application.pan_number || '-'}</p>
               </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider text-ira-muted mb-1">Country</label>
+                <p className="text-ira-teal text-sm">{application.country || '-'}</p>
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider text-ira-muted mb-1">Zone</label>
+                <p className="text-ira-teal text-sm">{application.zone || '-'}</p>
+              </div>
               <div className="md:col-span-2">
                 <label className="block text-[10px] uppercase tracking-wider text-ira-muted mb-1">Address</label>
                 <p className="text-ira-teal text-sm">{application.address || '-'}, {application.city}, {application.state}</p>
@@ -202,7 +210,9 @@ export default async function ApplicationReviewPage({ params }: { params: { id: 
               status: application.status,
               email: application.email,
               trading_name: application.trading_name,
-              legal_business_name: application.legal_business_name
+              legal_business_name: application.legal_business_name,
+              country: application.country,
+              zone: application.zone
             }} 
           />
         </div>

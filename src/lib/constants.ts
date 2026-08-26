@@ -1,0 +1,2 @@
+export const COUNTRIES = [ 'India', 'Australia', 'Bangladesh', 'Canada', 'China', 'France', 'Germany', 'Hong Kong', 'Italy', 'Japan', 'Malaysia', 'Nepal', 'New Zealand', 'Oman', 'Qatar', 'Saudi Arabia', 'Singapore', 'South Africa', 'Sri Lanka', 'Thailand', 'United Arab Emirates', 'United Kingdom', 'United States' ];
+export const ZONES = ['North', 'South', 'East', 'West'];

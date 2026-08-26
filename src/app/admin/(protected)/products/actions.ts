@@ -90,6 +90,7 @@ export type ProductInsert = {
   tier1_price: number
   tier2_price: number
   tier3_price: number
+  regions: { country: string; zone: string }[]
 }
 
 export async function createProduct(data: ProductInsert) {

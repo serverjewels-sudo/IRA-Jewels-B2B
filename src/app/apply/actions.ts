@@ -12,6 +12,8 @@ export type ApplicationData = {
   address: string;
   city: string;
   state: string;
+  country: string;
+  zone: string;
   ownerName: string;
   mobile: string;
   whatsapp: string;
@@ -46,6 +48,8 @@ export async function submitTradeApplication(data: ApplicationData) {
           address: data.address,
           city: data.city,
           state: data.state,
+          country: data.country,
+          zone: data.zone,
           owner_name: data.ownerName,
           mobile: data.mobile,
           whatsapp: data.whatsapp,
@@ -76,7 +80,7 @@ Trading Name: ${data.tradingName}
 Business Type: ${data.businessType}
 GST: ${data.gstNumber}
 PAN: ${data.panNumber}
-Location: ${data.city}, ${data.state}
+Location: ${data.city}, ${data.state}, ${data.country} (Zone: ${data.zone})
 
 CONTACT INFORMATION
 Owner: ${data.ownerName}
