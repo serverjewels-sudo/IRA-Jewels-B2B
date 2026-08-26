@@ -7,23 +7,33 @@ import Link from "next/link";
 const partners = [
   {
     num: "01",
-    title: "Design-Led Thinking",
-    desc: "We understand both aesthetics and manufacturability.",
+    title: "Brand Understanding",
+    desc: "We begin with the brand and work backwards to the manufacturing solution.",
   },
   {
     num: "02",
-    title: "Flexible Development",
-    desc: "Support for sampling, new collections and evolving production needs.",
+    title: "Design-Led Development",
+    desc: "We protect creative intent while solving the technical realities behind production.",
   },
   {
     num: "03",
-    title: "Consistent Execution",
-    desc: "Defined processes designed to maintain quality across production.",
+    title: "Manufacturing Discipline",
+    desc: "Structured processes help transform craftsmanship into repeatable quality.",
   },
   {
     num: "04",
-    title: "Responsive Communication",
-    desc: "Clear updates, approvals and coordination throughout the project.",
+    title: "Flexible Capabilities",
+    desc: "Our approach supports development, evolving collections, and ongoing production as our partners grow.",
+  },
+  {
+    num: "05",
+    title: "Precision",
+    desc: "Small details are treated with the seriousness they deserve.",
+  },
+  {
+    num: "06",
+    title: "Long-Term Thinking",
+    desc: "We aim to become more useful to our partners with every collection we manufacture.",
   },
 ];
 
@@ -66,9 +76,30 @@ export default function AboutPage() {
               <Reveal delay={200}>
                 <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-7 lg:gap-[60px] items-start">
                   <p className="text-[18px] text-ira-muted max-w-[700px] m-0">
-                    Ira Jewels brings design thinking, manufacturing discipline and skilled craftsmanship together under one dependable process. Established in 2023, we support retailers, designers, wholesalers and international brands with a clear, confidential and production-focused approach.
+                    IRA Jewels is a B2B fine jewellery manufacturing company built for brands that value design integrity, precision, and dependable execution. With our manufacturing facility in Bhavnagar and head office in Surat, Gujarat, we bring together craftsmanship, technical development, and modern production capabilities to create jewellery for retailers, designers, wholesalers, and international brands. Established in 2023, we work around one belief: a great manufacturer should understand the brand before manufacturing the product.
                   </p>
                 </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Vision & Mission (White) */}
+        <section className="bg-white py-[120px] max-md:py-[78px]">
+          <div className="w-[calc(100%-56px)] mx-auto">
+            <div className="grid grid-cols-1 gap-7 items-start">
+              <Reveal>
+                <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Vision & Mission</p>
+              </Reveal>
+              <Reveal delay={100}>
+                <h2 className="font-serif text-[clamp(48px,5.7vw,86px)] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
+                  To Redefine What a Jewellery Manufacturing Partnership Can Be.
+                </h2>
+              </Reveal>
+              <Reveal delay={200}>
+                <p className="text-[18px] text-ira-muted max-w-[700px] m-0">
+                  Our vision is to become one of the most trusted jewellery manufacturing partners for brands across the world — not simply because of how much we manufacture, but because of how well we manufacture, how consistently we deliver, and how deeply we understand the businesses behind the jewellery. Our mission is to help jewellery brands turn creative ideas into exceptional, repeatable products — translating design into production-ready jewellery, maintaining consistent workmanship across every order, and protecting our partners&apos; designs and confidentiality at every step.
+                </p>
               </Reveal>
             </div>
           </div>
@@ -103,6 +134,27 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Built Around Your Brand (White) */}
+        <section className="bg-white py-[120px] max-md:py-[78px]">
+          <div className="w-[calc(100%-56px)] mx-auto">
+            <div className="grid grid-cols-1 gap-7 items-start">
+              <Reveal>
+                <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Built Around Your Brand</p>
+              </Reveal>
+              <Reveal delay={100}>
+                <h2 className="font-serif text-[clamp(48px,5.7vw,86px)] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
+                  Your Jewellery Should Look Like You. Not Like Your Manufacturer.
+                </h2>
+              </Reveal>
+              <Reveal delay={200}>
+                <p className="text-[18px] text-ira-muted max-w-[700px] m-0">
+                  Every successful jewellery brand has its own language — its own silhouettes, proportions, stone preferences, and standards. That identity is valuable. We believe the job of a manufacturing partner isn&apos;t to impose its own aesthetic on the product — it&apos;s to understand the client&apos;s. Your brand belongs at the front. Our work belongs behind it.
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         {/* Confidentiality (Deep Teal) */}
         <section className="bg-ira-teal text-white py-[120px] max-md:py-[78px]">
           <div className="w-[calc(100%-56px)] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-[55px] lg:gap-[90px] items-center">
@@ -123,10 +175,10 @@ export default function AboutPage() {
             <Reveal delay={100}>
               <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Confidentiality & Partnership</p>
               <h2 className="font-serif text-[clamp(48px,5vw,70px)] leading-[0.96] tracking-[-0.045em] my-[22px]">
-                Your Designs. Your Identity. Our Responsibility.
+                What You Create With Us Stays Yours.
               </h2>
               <p className="text-[#aaa69f] m-0">
-                Client concepts and collections are handled through controlled access, clear approval stages and private project communication.
+                A jewellery collection is intellectual property — it may represent months of development, investment, and creative thinking. Client concepts, CAD files, technical specifications, samples, pricing information, and unreleased collections are treated with professional discretion. Confidentiality isn&apos;t something we add to the relationship — it&apos;s part of it. Your idea remains your idea. Your design remains your design.
               </p>
               
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 my-[30px]">
@@ -151,7 +203,7 @@ export default function AboutPage() {
             <Reveal>
               <div className="h-[460px] lg:h-[680px] overflow-hidden bg-[#d8d3ca]">
                 <img 
-                  src={getPlaceholderImage("mens-jewellery", 1200)} 
+                  src={getPlaceholderImage("rings", 1200)} 
                   alt="Organised jewellery tools and responsible material handling" 
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -164,7 +216,9 @@ export default function AboutPage() {
               <h2 className="font-serif text-[clamp(48px,5vw,72px)] leading-[0.96] tracking-[-0.045em] my-[22px] text-ira-text">
                 Better Manufacturing Starts With Better Decisions.
               </h2>
-              {/* Omitted the placeholder text paragraph here */}
+              <p className="text-[18px] text-ira-muted m-0">
+                We believe responsible manufacturing isn&apos;t a statement you place on a website — it&apos;s a direction. A commitment to continually make better decisions about how products are developed, how materials are used, and how our processes evolve. As IRA Jewels grows, our focus includes responsible sourcing, material traceability, resource efficiency, and waste reduction. We don&apos;t claim progress has an endpoint — our responsibility is to keep moving forward.
+              </p>
               
               <div className="flex flex-wrap gap-2 my-7">
                 {[
@@ -180,6 +234,27 @@ export default function AboutPage() {
                 ))}
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        {/* Our Promise (Gold Beige) */}
+        <section className="bg-ira-gold-beige py-[120px] max-md:py-[78px]">
+          <div className="w-[calc(100%-56px)] mx-auto">
+            <div className="grid grid-cols-1 gap-7 items-start">
+              <Reveal>
+                <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Our Promise</p>
+              </Reveal>
+              <Reveal delay={100}>
+                <h2 className="font-serif text-[clamp(48px,5.7vw,86px)] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
+                  Your Reputation Travels With Every Piece We Manufacture.
+                </h2>
+              </Reveal>
+              <Reveal delay={200}>
+                <p className="text-[18px] text-ira-muted max-w-[700px] m-0">
+                  A piece of jewellery may leave our facility carrying another company&apos;s name. We never forget what that means — it carries a founder&apos;s vision, a designer&apos;s idea, a retailer&apos;s promise, a customer&apos;s expectation. That responsibility shapes how carefully we develop, how precisely we manufacture, and how seriously we treat every relationship.
+                </p>
+              </Reveal>
+            </div>
           </div>
         </section>
       </main>
