@@ -4,7 +4,7 @@ export default function SliceProcess() {
   return (
     <section className="relative h-full flex flex-col items-center max-md:justify-end md:justify-center max-md:py-16 text-center px-6 md:px-12 md:items-end md:text-right">
       <img 
-        src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Image%201.jpeg" 
+        src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Image%201%20(1).jpeg" 
         alt="Process Background" 
         className="hidden md:block absolute inset-0 w-full h-full object-cover z-0" 
       />
