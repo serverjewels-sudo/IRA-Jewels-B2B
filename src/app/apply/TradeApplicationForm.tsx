@@ -63,6 +63,34 @@ export default function TradeApplicationForm() {
         newErrors.legalBusinessName = 'Legal business name is required'
         isValid = false
       }
+      if (!formData.tradingName.trim()) {
+        newErrors.tradingName = 'Trading name is required'
+        isValid = false
+      }
+      if (!formData.businessType.trim()) {
+        newErrors.businessType = 'Business type is required'
+        isValid = false
+      }
+      if (!formData.gstNumber.trim()) {
+        newErrors.gstNumber = 'GST number is required'
+        isValid = false
+      }
+      if (!formData.panNumber.trim()) {
+        newErrors.panNumber = 'PAN number is required'
+        isValid = false
+      }
+      if (!formData.address.trim()) {
+        newErrors.address = 'Business address is required'
+        isValid = false
+      }
+      if (!formData.city.trim()) {
+        newErrors.city = 'City is required'
+        isValid = false
+      }
+      if (!formData.state.trim()) {
+        newErrors.state = 'State is required'
+        isValid = false
+      }
       if (!formData.country.trim()) {
         newErrors.country = 'Country is required'
         isValid = false
@@ -85,6 +113,23 @@ export default function TradeApplicationForm() {
         isValid = false
       } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
         newErrors.email = 'Please enter a valid email address'
+        isValid = false
+      }
+      if (!formData.whatsapp.trim()) {
+        newErrors.whatsapp = 'WhatsApp number is required'
+        isValid = false
+      }
+    } else if (currentStep === 3) {
+      if (formData.buyerType.length === 0) {
+        newErrors.buyerType = 'Please select at least one buyer type'
+        isValid = false
+      }
+      if (formData.categoriesRequired.length === 0) {
+        newErrors.categoriesRequired = 'Please select at least one product category'
+        isValid = false
+      }
+      if (!formData.monthlyPurchaseValue) {
+        newErrors.monthlyPurchaseValue = 'Please select an approximate monthly purchase value'
         isValid = false
       }
     } else if (currentStep === 4) {
@@ -135,6 +180,7 @@ export default function TradeApplicationForm() {
         : [...current, value]
       return { ...prev, [group]: updated }
     })
+    if (errors[group]) setErrors(prev => ({ ...prev, [group]: '' }))
   }
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, type: DocKey) => {
@@ -347,31 +393,34 @@ export default function TradeApplicationForm() {
             <h2 className="font-serif text-3xl text-ira-teal mb-8">Business Information</h2>
             <div className="grid sm:grid-cols-2 gap-x-6">
               {renderInput('Legal Business Name', 'legalBusinessName', true)}
-              {renderInput('Trading Name', 'tradingName')}
+              {renderInput('Trading Name', 'tradingName', true)}
               
               <div className="mb-5">
-                <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-2">Business Type</label>
+                <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-2">
+                  Business Type <span className="text-ira-gold">*</span>
+                </label>
                 <select
                   name="businessType"
                   value={formData.businessType}
                   onChange={handleChange}
-                  className="w-full bg-ira-ivory/50 border border-ira-border px-4 py-3 text-[14px] text-ira-teal focus:outline-none focus:border-ira-teal transition-colors"
+                  className={`w-full bg-ira-ivory/50 border ${errors.businessType ? 'border-red-400' : 'border-ira-border'} px-4 py-3 text-[14px] text-ira-teal focus:outline-none focus:border-ira-teal transition-colors`}
                 >
                   <option value="">Select Type...</option>
                   {BUSINESS_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
                 </select>
+                {errors.businessType && <p className="text-red-500 text-xs mt-1">{errors.businessType}</p>}
               </div>
 
-              {renderInput('GST Number', 'gstNumber')}
-              {renderInput('PAN Number', 'panNumber')}
+              {renderInput('GST Number', 'gstNumber', true)}
+              {renderInput('PAN Number', 'panNumber', true)}
             </div>
             
             <div className="mt-2">
-              {renderInput('Business Address', 'address')}
+              {renderInput('Business Address', 'address', true)}
             </div>
             <div className="grid sm:grid-cols-2 gap-x-6">
-              {renderInput('City', 'city')}
-              {renderInput('State', 'state')}
+              {renderInput('City', 'city', true)}
+              {renderInput('State', 'state', true)}
             </div>
             <div className="grid sm:grid-cols-2 gap-x-6 mt-5">
               <div className="mb-5">
@@ -417,7 +466,7 @@ export default function TradeApplicationForm() {
               {renderInput('Owner Name', 'ownerName', true)}
               {renderInput('Email Address', 'email', true, 'email')}
               {renderInput('Mobile Number', 'mobile', true, 'tel')}
-              {renderInput('WhatsApp Number', 'whatsapp', false, 'tel')}
+              {renderInput('WhatsApp Number', 'whatsapp', true, 'tel')}
             </div>
           </div>
         )}
@@ -428,7 +477,9 @@ export default function TradeApplicationForm() {
             <h2 className="font-serif text-3xl text-ira-teal mb-8">Buying Profile</h2>
             
             <div className="mb-8">
-              <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-4">Buyer Type</label>
+              <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-4">
+                Buyer Type <span className="text-ira-gold">*</span>
+              </label>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {BUYER_TYPES.map(type => (
                   <label key={type} onClick={() => handleCheckboxChange('buyerType', type)} className="flex items-center gap-3 cursor-pointer group">
@@ -441,10 +492,13 @@ export default function TradeApplicationForm() {
                   </label>
                 ))}
               </div>
+              {errors.buyerType && <p className="text-red-500 text-xs mt-2">{errors.buyerType}</p>}
             </div>
 
             <div className="mb-8">
-              <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-4">Product Categories Required</label>
+              <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-4">
+                Product Categories Required <span className="text-ira-gold">*</span>
+              </label>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {CATEGORIES.map(category => (
                   <label key={category} onClick={() => handleCheckboxChange('categoriesRequired', category)} className="flex items-center gap-3 cursor-pointer group">
@@ -457,19 +511,23 @@ export default function TradeApplicationForm() {
                   </label>
                 ))}
               </div>
+              {errors.categoriesRequired && <p className="text-red-500 text-xs mt-2">{errors.categoriesRequired}</p>}
             </div>
 
             <div className="mb-5">
-              <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-2">Approximate Monthly Purchase Value</label>
+              <label className="block text-[11px] uppercase tracking-[0.08em] text-ira-teal mb-2">
+                Approximate Monthly Purchase Value <span className="text-ira-gold">*</span>
+              </label>
               <select
                 name="monthlyPurchaseValue"
                 value={formData.monthlyPurchaseValue}
                 onChange={handleChange}
-                className="w-full sm:w-1/2 bg-ira-ivory/50 border border-ira-border px-4 py-3 text-[14px] text-ira-teal focus:outline-none focus:border-ira-teal transition-colors"
+                className={`w-full sm:w-1/2 bg-ira-ivory/50 border ${errors.monthlyPurchaseValue ? 'border-red-400' : 'border-ira-border'} px-4 py-3 text-[14px] text-ira-teal focus:outline-none focus:border-ira-teal transition-colors`}
               >
                 <option value="">Select Range...</option>
                 {PURCHASE_VALUES.map(val => <option key={val} value={val}>{val}</option>)}
               </select>
+              {errors.monthlyPurchaseValue && <p className="text-red-500 text-xs mt-1">{errors.monthlyPurchaseValue}</p>}
             </div>
           </div>
         )}
