@@ -99,22 +99,31 @@ export default function AboutPage() {
         </section>
 
         {/* Vision & Mission (White) */}
-        <section className="bg-white py-[120px] max-md:py-[78px]">
-          <div className="w-[calc(100%-56px)] mx-auto">
-            <div className="grid grid-cols-1 gap-7 items-start">
-              <Reveal>
-                <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Vision & Mission</p>
-              </Reveal>
-              <Reveal delay={100}>
-                <h2 className="font-serif text-[clamp(48px,5.7vw,86px)] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
-                  To Redefine What a Jewellery Manufacturing Partnership Can Be.
-                </h2>
-              </Reveal>
-              <Reveal delay={200}>
-                <p className="text-[18px] text-ira-muted max-w-[700px] m-0">
-                  Our vision is to become one of the most trusted jewellery manufacturing partners for brands across the world — not simply because of how much we manufacture, but because of how well we manufacture, how consistently we deliver, and how deeply we understand the businesses behind the jewellery. Our mission is to help jewellery brands turn creative ideas into exceptional, repeatable products — translating design into production-ready jewellery, maintaining consistent workmanship across every order, and protecting our partners&apos; designs and confidentiality at every step.
-                </p>
-              </Reveal>
+        <section className="bg-white py-[120px] max-md:py-[78px] relative overflow-hidden">
+          <img 
+            src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Vision.jpeg" 
+            alt="Diamond catching light" 
+            className="absolute inset-0 w-full h-full object-cover" 
+          />
+          <div className="absolute inset-0 bg-black/50"></div>
+          
+          <div className="relative z-10">
+            <div className="w-[calc(100%-56px)] mx-auto">
+              <div className="grid grid-cols-1 gap-7 max-w-4xl mx-auto text-center">
+                <Reveal>
+                  <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Vision & Mission</p>
+                </Reveal>
+                <Reveal delay={100}>
+                  <h2 className="font-serif text-[clamp(36px,4vw,56px)] leading-[0.96] tracking-[-0.045em] m-0 text-white">
+                    To Redefine What a Jewellery Manufacturing Partnership Can Be.
+                  </h2>
+                </Reveal>
+                <Reveal delay={200}>
+                  <p className="text-[16px] text-white/80 max-w-2xl mx-auto m-0">
+                    Our vision is to become one of the most trusted jewellery manufacturing partners for brands across the world — not simply because of how much we manufacture, but because of how well we manufacture, how consistently we deliver, and how deeply we understand the businesses behind the jewellery. Our mission is to help jewellery brands turn creative ideas into exceptional, repeatable products — translating design into production-ready jewellery, maintaining consistent workmanship across every order, and protecting our partners&apos; designs and confidentiality at every step.
+                  </p>
+                </Reveal>
+              </div>
             </div>
           </div>
         </section>
