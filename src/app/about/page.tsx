@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import { getPlaceholderImage } from "@/lib/placeholders";
+
 import Link from "next/link";
 
 const partners = [
@@ -295,7 +295,16 @@ export default function AboutPage() {
         {/* Our Promise (Gold Beige) */}
         <section className="bg-ira-gold-beige py-[120px] max-md:py-[78px]">
           <div className="w-[calc(100%-56px)] mx-auto">
-            <div className="grid grid-cols-1 gap-7 items-start">
+            <div className="flex flex-col items-center text-center max-w-2xl mx-auto gap-7">
+              <Reveal>
+                <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-full overflow-hidden border-2 border-ira-gold mb-8">
+                  <img 
+                    src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/our%20promiss.jpeg" 
+                    alt="A finished piece being placed for presentation" 
+                    className="w-full h-full object-cover" 
+                  />
+                </div>
+              </Reveal>
               <Reveal>
                 <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Our Promise</p>
               </Reveal>
