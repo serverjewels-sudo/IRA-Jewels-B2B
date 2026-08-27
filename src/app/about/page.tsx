@@ -293,7 +293,7 @@ export default function AboutPage() {
         </section>
 
         {/* Our Promise (Gold Beige) */}
-        <section className="bg-ira-gold-beige py-[120px] max-md:py-[78px]">
+        <section className="bg-ira-gold-beige py-[80px] max-md:py-[60px]">
           <div className="w-[calc(100%-56px)] mx-auto">
             <div className="flex flex-col items-center text-center max-w-2xl mx-auto gap-7">
               <Reveal>
@@ -309,12 +309,12 @@ export default function AboutPage() {
                 <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Our Promise</p>
               </Reveal>
               <Reveal delay={100}>
-                <h2 className="font-serif text-[clamp(48px,5.7vw,86px)] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
+                <h2 className="font-serif text-[clamp(36px,4vw,56px)] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
                   Your Reputation Travels With Every Piece We Manufacture.
                 </h2>
               </Reveal>
               <Reveal delay={200}>
-                <p className="text-[18px] text-ira-muted max-w-[700px] m-0">
+                <p className="text-[18px] text-ira-muted m-0">
                   A piece of jewellery may leave our facility carrying another company&apos;s name. We never forget what that means — it carries a founder&apos;s vision, a designer&apos;s idea, a retailer&apos;s promise, a customer&apos;s expectation. That responsibility shapes how carefully we develop, how precisely we manufacture, and how seriously we treat every relationship.
                 </p>
               </Reveal>
