@@ -159,8 +159,9 @@ export default function AboutPage() {
 
         {/* Built Around Your Brand (White) */}
         <section className="bg-white py-[120px] max-md:py-[78px]">
-          <div className="w-[calc(100%-56px)] mx-auto">
-            <div className="grid grid-cols-1 gap-7 items-start">
+          <div className="w-[calc(100%-56px)] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            {/* Text Column */}
+            <div className="max-w-xl grid grid-cols-1 gap-7 items-start">
               <Reveal>
                 <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Built Around Your Brand</p>
               </Reveal>
@@ -175,6 +176,18 @@ export default function AboutPage() {
                 </p>
               </Reveal>
             </div>
+
+            {/* Image Column */}
+            <Reveal>
+              <div className="relative">
+                <div className="absolute -bottom-4 -right-4 w-full h-full bg-ira-gold-beige -z-10"></div>
+                <img 
+                  src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Build.jpeg" 
+                  alt="Curated jewellery collection showing design range" 
+                  className="relative w-full h-[500px] object-cover" 
+                />
+              </div>
+            </Reveal>
           </div>
         </section>
 
