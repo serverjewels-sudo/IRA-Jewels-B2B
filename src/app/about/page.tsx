@@ -237,13 +237,32 @@ export default function AboutPage() {
         <section className="bg-ira-ivory py-[120px] max-md:py-[78px]">
           <div className="w-[calc(100%-56px)] mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-[55px] lg:gap-[90px] items-center">
             <Reveal>
-              <div className="h-[460px] lg:h-[680px] overflow-hidden bg-[#d8d3ca]">
-                <img 
-                  src={getPlaceholderImage("rings", 1200)} 
-                  alt="Organised jewellery tools and responsible material handling" 
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
+              <div className="relative">
+                <div className="h-[400px] lg:h-[500px] overflow-hidden bg-[#d8d3ca]">
+                  <img 
+                    src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Responsible.jpeg" 
+                    alt="Raw gold and diamonds being carefully weighed and tracked" 
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                
+                <div className="absolute -bottom-8 -right-4 lg:-right-8 bg-white p-6 shadow-xl max-w-[280px] hidden lg:block">
+                  <p className="text-[10px] uppercase tracking-[0.1em] text-ira-gold font-bold mb-3">Our Focus Areas</p>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      "Responsible sourcing",
+                      "Material traceability",
+                      "Resource efficiency",
+                      "Waste reduction",
+                      "Workplace responsibility"
+                    ].map((tag) => (
+                      <span key={tag} className="border border-ira-border px-3 py-[9px] text-[11px] uppercase tracking-[0.08em] text-ira-teal">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </Reveal>
 
@@ -256,7 +275,7 @@ export default function AboutPage() {
                 We believe responsible manufacturing isn&apos;t a statement you place on a website — it&apos;s a direction. A commitment to continually make better decisions about how products are developed, how materials are used, and how our processes evolve. As IRA Jewels grows, our focus includes responsible sourcing, material traceability, resource efficiency, and waste reduction. We don&apos;t claim progress has an endpoint — our responsibility is to keep moving forward.
               </p>
               
-              <div className="flex flex-wrap gap-2 my-7">
+              <div className="lg:hidden flex flex-wrap gap-2 my-7">
                 {[
                   "Responsible sourcing",
                   "Material traceability",
