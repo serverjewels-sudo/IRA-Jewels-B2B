@@ -59,27 +59,41 @@ export default function AboutPage() {
           </div>
 
           {/* Who We Are Content */}
-          <div className="w-[calc(100%-56px)] mx-auto grid grid-cols-1 gap-7">
+          <div className="w-[calc(100%-56px)] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-16 items-center">
+            {/* Image Column */}
             <Reveal>
-              <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Who We Are</p>
+              <div className="relative lg:-mt-8">
+                <div className="border border-ira-gold p-3">
+                  <img 
+                    src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Who%20we%20r.jpeg" 
+                    alt="Ira Jewels manufacturing facility" 
+                    className="w-full h-[500px] lg:h-[550px] object-cover" 
+                  />
+                </div>
+              </div>
             </Reveal>
-            
-            <div>
-              <Reveal delay={100}>
-                <h2 className="font-serif text-[clamp(45px,5vw,76px)] max-md:text-[48px] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
-                  Craftsmanship is only the beginning. We build manufacturing partnerships designed to help jewellery brands grow.
-                </h2>
+
+            {/* Text Column */}
+            <div className="grid grid-cols-1 gap-7">
+              <Reveal>
+                <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold">Who We Are</p>
               </Reveal>
               
-              <div className="w-full h-px bg-gradient-to-r from-ira-gold to-transparent my-[42px]"></div>
-              
-              <Reveal delay={200}>
-                <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-7 lg:gap-[60px] items-start">
-                  <p className="text-[18px] text-ira-muted max-w-[700px] m-0">
+              <div>
+                <Reveal delay={100}>
+                  <h2 className="font-serif text-[clamp(36px,4vw,56px)] max-md:text-[36px] leading-[0.96] tracking-[-0.045em] m-0 text-ira-text">
+                    Craftsmanship is only the beginning. We build manufacturing partnerships designed to help jewellery brands grow.
+                  </h2>
+                </Reveal>
+                
+                <div className="w-full h-px bg-gradient-to-r from-ira-gold to-transparent my-[42px]"></div>
+                
+                <Reveal delay={200}>
+                  <p className="text-[18px] text-ira-muted m-0">
                     IRA Jewels is a B2B fine jewellery manufacturing company built for brands that value design integrity, precision, and dependable execution. With our manufacturing facility in Bhavnagar and head office in Surat, Gujarat, we bring together craftsmanship, technical development, and modern production capabilities to create jewellery for retailers, designers, wholesalers, and international brands. Established in 2023, we work around one belief: a great manufacturer should understand the brand before manufacturing the product.
                   </p>
-                </div>
-              </Reveal>
+                </Reveal>
+              </div>
             </div>
           </div>
         </section>
