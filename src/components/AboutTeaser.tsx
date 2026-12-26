@@ -6,25 +6,46 @@ import { Gem, Users, ShieldCheck, Settings, ArrowRight } from "lucide-react";
 
 export default function AboutTeaser() {
   return (
-    <section className="py-[80px] max-md:py-[78px] bg-white">
-      <svg width="0" height="0" className="absolute">
-        <defs>
-          <clipPath id="aboutCurveClip" clipPathUnits="objectBoundingBox">
-            <path d="M0,0 L0,1 L0.8,1 C1.05,0.82 1.05,0.18 0.8,0 Z" />
-          </clipPath>
-        </defs>
-      </svg>
+    <section id="about" className="py-[96px] max-md:py-[72px] bg-white overflow-hidden">
       <div className="w-[calc(100%-56px)] mx-auto">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-center gap-10 md:gap-0">
-            <div className="relative w-full md:w-[45%] md:relative md:z-10">
-              <img src="/images/plant/home-who-we-are.jpg" alt="Ira Jewels manufacturing workshop" className="w-full h-auto object-cover md:[clip-path:url(#aboutCurveClip)]" />
-              <span className="absolute bottom-6 left-6 text-white text-[10px] tracking-[0.15em] uppercase font-bold z-20 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">Precision in Every Detail</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Editorial Framed Workshop Image */}
+            <div className="lg:col-span-6">
+              <div className="relative group max-w-[640px] mx-auto lg:max-w-none">
+                <div
+                  className="hidden sm:block absolute -bottom-4 -left-4 w-full h-full bg-ira-gold-beige"
+                  aria-hidden="true"
+                />
+                <div className="relative bg-white p-2.5 sm:p-3 border border-ira-gold/70 shadow-[0_20px_50px_-15px_rgba(1,67,93,0.12)]">
+                  <div className="relative h-[360px] sm:h-[460px] lg:h-[540px] overflow-hidden bg-[#171715]">
+                    <img
+                      src="/images/plant/home-who-we-are.jpg"
+                      alt="Ira Jewels manufacturing workshop"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
+                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end justify-between gap-4 z-10 pointer-events-none">
+                      <div>
+                        <span className="block text-[10px] tracking-[0.2em] uppercase font-bold text-ira-gold mb-1">
+                          In-House Workshop
+                        </span>
+                        <span className="block font-serif text-[22px] sm:text-[26px] leading-tight text-white">
+                          Precision in Every Detail
+                        </span>
+                      </div>
+                      <span className="hidden sm:block w-12 h-px bg-ira-gold/80 mb-2 shrink-0" />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="text-center md:text-left md:w-[65%] md:-ml-[8%] md:relative md:z-0 md:bg-white md:py-12 md:pr-4 md:pl-[12%] lg:pl-[15%]">
+
+            {/* Content Column */}
+            <div className="lg:col-span-6 text-center lg:text-left">
               <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold mb-4">WHO WE ARE</p>
               
-              <h2 className="font-serif text-[clamp(32px,4vw,48px)] leading-[1.2] text-ira-teal mb-4">
+              <h2 className="font-serif text-[clamp(32px,4vw,48px)] leading-[1.15] text-ira-teal mb-5">
                 Where Design Thinking Meets Manufacturing Excellence
               </h2>
               
@@ -32,24 +53,24 @@ export default function AboutTeaser() {
                 Ira Jewels brings design thinking, manufacturing discipline and skilled craftsmanship together under one dependable process. Established in 2023, we support retailers, designers, wholesalers and international brands with a clear, confidential and production-focused approach.
               </p>
               
-              <div className="grid grid-cols-2 gap-6 mb-8">
+              <div className="grid grid-cols-2 gap-6 mb-9 pt-6 border-t border-ira-border">
                 <div>
-                  <Gem className="w-6 h-6 text-ira-gold mb-2 mx-auto md:mx-0" strokeWidth={1.25} />
+                  <Gem className="w-6 h-6 text-ira-gold mb-2 mx-auto lg:mx-0" strokeWidth={1.25} />
                   <p className="text-[11px] uppercase tracking-[0.08em] font-bold text-ira-teal">EST. 2023</p>
                   <p className="text-[12px] text-ira-muted mt-1">Rich history and expertise</p>
                 </div>
                 <div>
-                  <Users className="w-6 h-6 text-ira-gold mb-2 mx-auto md:mx-0" strokeWidth={1.25} />
+                  <Users className="w-6 h-6 text-ira-gold mb-2 mx-auto lg:mx-0" strokeWidth={1.25} />
                   <p className="text-[11px] uppercase tracking-[0.08em] font-bold text-ira-teal">GLOBAL PARTNERS</p>
                   <p className="text-[12px] text-ira-muted mt-1">Proudly supporting brands worldwide</p>
                 </div>
                 <div>
-                  <ShieldCheck className="w-6 h-6 text-ira-gold mb-2 mx-auto md:mx-0" strokeWidth={1.25} />
+                  <ShieldCheck className="w-6 h-6 text-ira-gold mb-2 mx-auto lg:mx-0" strokeWidth={1.25} />
                   <p className="text-[11px] uppercase tracking-[0.08em] font-bold text-ira-teal">CONFIDENTIAL</p>
                   <p className="text-[12px] text-ira-muted mt-1">Your designs, always protected</p>
                 </div>
                 <div>
-                  <Settings className="w-6 h-6 text-ira-gold mb-2 mx-auto md:mx-0" strokeWidth={1.25} />
+                  <Settings className="w-6 h-6 text-ira-gold mb-2 mx-auto lg:mx-0" strokeWidth={1.25} />
                   <p className="text-[11px] uppercase tracking-[0.08em] font-bold text-ira-teal">END-TO-END</p>
                   <p className="text-[12px] text-ira-muted mt-1">From concept to completion</p>
                 </div>
