@@ -65,7 +65,7 @@ export default function AboutPage() {
               <div className="relative lg:-mt-8">
                 <div className="border border-ira-gold p-3">
                   <img 
-                    src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Who%20we%20r.jpeg" 
+                    src="/images/plant/about-facility.jpg" 
                     alt="Ira Jewels manufacturing facility" 
                     className="w-full h-[500px] lg:h-[550px] object-cover" 
                   />
@@ -101,8 +101,8 @@ export default function AboutPage() {
         {/* Vision & Mission (White) */}
         <section className="bg-white py-[120px] max-md:py-[78px] relative overflow-hidden">
           <img 
-            src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Vision.jpeg" 
-            alt="Diamond catching light" 
+            src="/images/plant/about-vision.jpg" 
+            alt="Artisan inspecting a ring model under workbench lighting" 
             className="absolute inset-0 w-full h-full object-cover" 
           />
           <div className="absolute inset-0 bg-black/50"></div>
@@ -182,8 +182,8 @@ export default function AboutPage() {
               <div className="relative">
                 <div className="absolute -bottom-4 -right-4 w-full h-full bg-ira-gold-beige -z-10"></div>
                 <img 
-                  src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Build.jpeg" 
-                  alt="Curated jewellery collection showing design range" 
+                  src="/images/plant/about-built-around-brand.jpg" 
+                  alt="Fine gold jewellery mountings crafted at Ira Jewels" 
                   className="relative w-full h-[500px] object-cover" 
                 />
               </div>
@@ -240,8 +240,8 @@ export default function AboutPage() {
               <div className="relative">
                 <div className="h-[400px] lg:h-[500px] overflow-hidden bg-[#d8d3ca]">
                   <img 
-                    src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Responsible.jpeg" 
-                    alt="Raw gold and diamonds being carefully weighed and tracked" 
+                    src="/images/plant/about-responsible.jpg" 
+                    alt="SynthDetect diamond verification and traceability equipment at Ira Jewels" 
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
@@ -299,9 +299,9 @@ export default function AboutPage() {
               <Reveal>
                 <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-full overflow-hidden border-2 border-ira-gold mb-8">
                   <img 
-                    src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/our%20promiss.jpeg" 
-                    alt="A finished piece being placed for presentation" 
-                    className="w-full h-full object-cover" 
+                    src="/images/plant/about-promise.jpg" 
+                    alt="Finished diamond necklace inspected for final presentation" 
+                    className="w-full h-full object-cover object-[78%_30%]" 
                   />
                 </div>
               </Reveal>

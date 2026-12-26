@@ -4,7 +4,6 @@ import { useRef, MouseEvent } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import { getPlaceholderImage } from "@/lib/placeholders";
 import Link from "next/link";
 
 const processSteps = [
@@ -130,8 +129,8 @@ export default function ManufacturingPage() {
           <Reveal delay={300}>
             <div className="w-[calc(100%-56px)] mx-auto relative h-[min(72vw,760px)] max-md:h-[68vh] max-md:min-h-[540px] overflow-hidden bg-[#222]">
               <img 
-                src={getPlaceholderImage("necklaces", 2070)} 
-                alt="Craftsmanship preview" 
+                src="/images/plant/craftsmanship-inspection.jpg" 
+                alt="Jewellery craftsman inspecting a diamond piece at the Ira Jewels facility" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none"></div>
@@ -188,9 +187,9 @@ export default function ManufacturingPage() {
 
             <div className="grid gap-[18px]">
               {[
-                { num: "01", title: "Design & Development Workspace", img: "https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/WhatsApp%20Image%202026-08-14%20at%202.55.07%20PM.jpeg" },
-                { num: "02", title: "Controlled Production Departments", img: "https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/WhatsApp%20Image%202026-08-14%20at%202.55.09%20PM.jpeg" },
-                { num: "03", title: "Skilled People & Quality Discipline", img: "https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/WhatsApp%20Image%202026-08-14%20at%202.55.20%20PM.jpeg" },
+                { num: "01", title: "Design & Development Workspace", img: "/images/plant/design-development-workspace.jpg" },
+                { num: "02", title: "Controlled Production Departments", img: "/images/plant/production-departments.jpg" },
+                { num: "03", title: "Skilled People & Quality Discipline", img: "/images/plant/skilled-people-discipline.jpg" },
               ].map((card, i) => (
                 <Reveal key={card.num} delay={i * 100}>
                   <article className="h-[400px] lg:h-[460px] relative overflow-hidden bg-[#d8d3ca]">
@@ -249,8 +248,8 @@ export default function ManufacturingPage() {
               >
                 <img 
                   ref={qualityImgRef}
-                  src={getPlaceholderImage("bangles", 1200)} 
-                  alt="Macro jewellery polishing and finish inspection" 
+                  src="/images/plant/quality-inspection.jpg" 
+                  alt="Gloved quality assurance inspection of a finished diamond jewellery piece" 
                   className="w-full h-full object-cover transition-transform duration-250 scale-[1.02] origin-center"
                 />
               </div>

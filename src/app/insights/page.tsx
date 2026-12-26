@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Link from "next/link";
-import { getPlaceholderImage } from "@/lib/placeholders";
 
 const insights = [
   {
@@ -10,19 +9,19 @@ const insights = [
     read: "6 min read",
     title: "Building a Jewellery Collection That Is Ready for Production",
     date: "March 15, 2024",
-    img: getPlaceholderImage("mangalsutras", 800)
+    img: "/images/plant/insight-production.jpg"
   },
   {
     cat: "Sampling",
     read: "5 min read",
     title: "What Brands Should Know Before Approving a Jewellery Sample",
-    img: getPlaceholderImage("bangles", 800)
+    img: "/images/plant/insight-sampling.jpg"
   },
   {
     cat: "Quality",
     read: "7 min read",
     title: "Design Consistency Across Small and Large Production Runs",
-    img: getPlaceholderImage("general_alt", 800)
+    img: "/images/plant/insight-quality.jpg"
   }
 ];
 
