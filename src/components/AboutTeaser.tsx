@@ -18,8 +18,8 @@ export default function AboutTeaser() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-center gap-10 md:gap-0">
             <div className="relative w-full md:w-[45%] md:relative md:z-10">
-              <img src="https://upfqnvazerkervvxeugo.supabase.co/storage/v1/object/public/product-images/Who.jpeg" alt="Ira Jewels manufacturing workshop" className="w-full h-auto object-cover md:[clip-path:url(#aboutCurveClip)]" />
-              <span className="absolute bottom-6 left-6 text-white text-[10px] tracking-[0.15em] uppercase font-bold z-20">Precision in Every Detail</span>
+              <img src="/images/plant/home-who-we-are.jpg" alt="Ira Jewels manufacturing workshop" className="w-full h-auto object-cover md:[clip-path:url(#aboutCurveClip)]" />
+              <span className="absolute bottom-6 left-6 text-white text-[10px] tracking-[0.15em] uppercase font-bold z-20 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">Precision in Every Detail</span>
             </div>
             <div className="text-center md:text-left md:w-[65%] md:-ml-[8%] md:relative md:z-0 md:bg-white md:py-12 md:pr-4 md:pl-[12%] lg:pl-[15%]">
               <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-ira-gold mb-4">WHO WE ARE</p>
